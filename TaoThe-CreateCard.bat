@@ -5,12 +5,11 @@ rem (no Fujifilm bytes) and the three Fujifilm firmware files the user downloads
 rem builder\ is exported from the maintainer repository (builder\SOURCE.txt).
 setlocal EnableExtensions DisableDelayedExpansion
 rem Child commands that need no input read from nul, so they never take the user's answers.
-rem Remember the console code page: set /p reads nothing under code page 65001 when input is redirected, and
-rem can drop characters when typed, so every answer is read under the original code page (see :ask).
+rem The console stays on UTF-8 (65001) from here to the end: changing the code page makes Windows Terminal redraw
+rem and scroll the window, which hid each question. The original code page is restored after the last key press.
 set "OLDCP="
 for /f "tokens=*" %%a in ('chcp ^<nul') do for %%b in (%%a) do set "OLDCP=%%~b"
 set "OLDCP=%OLDCP:.=%"
-if "%OLDCP%"=="65001" set "OLDCP=437"
 chcp 65001 <nul >nul
 title X-T20 SD card builder - E9
 pushd "%~dp0"
@@ -32,14 +31,18 @@ echo   3. Kiểm SHA-256 các file đã tải.     Check the SHA-256 of your dow
 echo   4. Tạo thẻ bằng Python, ~15 giây.    Build the card with Python, ~15 s.
 echo   5. Tuỳ chọn chép vào thẻ SD.         Optionally copy it to an SD card.
 echo.
-pause
+echo  Mỗi câu hỏi hiện ngay trên dòng có dấu ^>, gõ câu trả lời rồi nhấn Enter.
+echo  Each question appears right above the line marked ^>; type the answer, then press Enter.
+echo.
+echo  ^>^> Nhấn phím bất kỳ để bắt đầu / Press any key to start
+pause >nul
 
 rem ------------------------------------------------------------ 1. terms
 cls
 type "TERMS.txt"
 echo.
-echo  Gõ yes để đồng ý / Type yes to accept:
-call :ask ANS
+echo  (Cuộn lên để đọc hết điều khoản / Scroll up to read all the terms)
+call :ask ANS "Gõ yes rồi Enter để đồng ý điều khoản / Type yes, then Enter, to accept the terms"
 if /i not "%ANS%"=="yes" goto :declined
 
 rem ------------------------------------------------------------ 2. firmware links and check
@@ -68,29 +71,34 @@ echo  không dùng để cập nhật máy nào. Máy X-T20 của bạn phải �
 echo  X-H1 and X100VI are only read on the computer for film-simulation data; never copy them to the card
 echo  or use them to update a camera. Your X-T20 must run firmware 2.11.
 echo.
-echo  Gõ open để mở các trang tải, Enter để bỏ qua / Type open to open the download pages, Enter to skip:
-call :ask ANS
+call :ask ANS "Gõ open rồi Enter để mở các trang tải; chỉ Enter để bỏ qua / Type open, then Enter, to open the download pages; Enter alone to skip"
 if /i not "%ANS%"=="open" goto :ask_folder
 start "" "https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-t20/"
 start "" "https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-h1/"
 start "" "https://www.fujifilm-x.com/global/support/download/firmware/cameras/x100vi/"
 echo.
-echo  Tải xong cả 3 file rồi nhấn phím bất kỳ. / Press any key when all 3 files are downloaded.
+echo.
+echo  ^>^> Tải xong cả 3 file rồi nhấn phím bất kỳ / Press any key when all 3 files are downloaded
 pause >nul
 
 :ask_folder
-echo.
-set "FWDIR=%USERPROFILE%\Downloads"
-echo  Thư mục chứa 3 file / Folder with the 3 files [%FWDIR%]:
-call :ask ANS
+rem Enter alone searches the usual places; an answer is one folder (typed, pasted or dragged into the window).
+set "FWDIR=%USERPROFILE%\Downloads;%USERPROFILE%\Desktop;%~dp0."
+call :ask ANS "Thư mục chứa 3 file (gõ, dán hoặc kéo thả thư mục vào đây); chỉ Enter = tìm trong Downloads, Desktop và thư mục công cụ / Folder with the 3 files (type, paste or drag it here); Enter alone = search Downloads, Desktop and the tool's folder"
 if not "%ANS%"=="" set "FWDIR=%ANS%"
+:check_folder
 set "FWDIR=%FWDIR:"=%"
 if not exist "%OUTDIR%" mkdir "%OUTDIR%"
 if exist "%OUTDIR%\fw-paths.cmd" del "%OUTDIR%\fw-paths.cmd"
 echo.
 echo  Đang kiểm SHA-256... / Checking SHA-256...
 %PS% -File "scripts\check_firmware.ps1" -Dir "%FWDIR%" -Emit "%OUTDIR%\fw-paths.cmd" <nul
-if errorlevel 1 goto :firmware_missing
+if not errorlevel 1 goto :firmware_ok
+call :ask ANS "Chưa đủ 3 file. Nhập thư mục khác rồi Enter; chỉ Enter để thoát / Not all 3 files found. Enter another folder; Enter alone to quit"
+if "%ANS%"=="" goto :firmware_missing
+set "FWDIR=%ANS%"
+goto :check_folder
+:firmware_ok
 call "%OUTDIR%\fw-paths.cmd"
 
 rem ------------------------------------------------------------ 3. Python
@@ -101,8 +109,7 @@ if defined PY goto :have_python
 echo  Chưa có Python 3.8+. / Python 3.8+ was not found.
 where winget <nul >nul 2>nul
 if errorlevel 1 goto :no_python
-echo  Gõ yes để cài Python 3.12 bằng winget (chỉ cho tài khoản này) / Type yes to install Python 3.12 with winget (this account only):
-call :ask ANS
+call :ask ANS "Gõ yes rồi Enter để cài Python 3.12 bằng winget, chỉ cho tài khoản này / Type yes, then Enter, to install Python 3.12 with winget for this account only"
 if /i not "%ANS%"=="yes" goto :no_python
 winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements
 call :detect
@@ -116,8 +123,7 @@ echo ====================================================================
 echo  Sẵn sàng tạo thẻ E9. / Ready to build card E9.
 echo  Kết quả / Output: %OUTDIR%\card
 echo ====================================================================
-echo  Gõ yes để tạo thẻ / Type yes to build the card:
-call :ask ANS
+call :ask ANS "Gõ yes rồi Enter để tạo thẻ / Type yes, then Enter, to build the card"
 if /i not "%ANS%"=="yes" goto :declined
 %PY% -I "builder\build_card.py" "%FW1%" "%FW2%" "%FW3%" "builder\xt20-211-e9.xt20patch" "%OUTDIR%\card" --agree <nul
 if errorlevel 1 goto :build_failed
@@ -132,14 +138,12 @@ echo  3 file cũ (nếu có) được sao lưu trước vào out\sd-backup-...; 
 echo  The card must be FAT32. Only ffboot.bin, ffsys.bin, FMPATCH.BIN and the FUJIMOD\LUTS folder are
 echo  written; the 3 old files, if any, are backed up first to out\sd-backup-...; nothing is formatted or deleted.
 echo.
-echo  Ký tự ổ thẻ SD, ví dụ E; Enter để bỏ qua / SD card drive letter, e.g. E; Enter to skip:
-call :ask DRV
+call :ask DRV "Gõ ký tự ổ thẻ SD, ví dụ E, rồi Enter; chỉ Enter để bỏ qua / Type the SD card's drive letter, e.g. E, then Enter; Enter alone to skip"
 if "%DRV%"=="" goto :done
 set "DRV=%DRV:~0,1%"
 %PS% -File "scripts\copy_to_sd.ps1" -Card "%OUTDIR%\card" -Drive "%DRV%" -Info <nul
 if errorlevel 1 goto :sd_refused
-echo  Gõ yes để chép vào ổ %DRV%: / Type yes to copy to drive %DRV%:
-call :ask ANS
+call :ask ANS "Gõ yes rồi Enter để chép vào ổ %DRV%: / Type yes, then Enter, to copy to drive %DRV%:"
 if /i not "%ANS%"=="yes" goto :done
 %PS% -File "scripts\copy_to_sd.ps1" -Card "%OUTDIR%\card" -Drive "%DRV%" -Copy -Backup "%OUTDIR%" <nul
 if errorlevel 1 goto :sd_failed
@@ -153,8 +157,8 @@ goto :end
 
 :firmware_missing
 echo.
-echo  Thiếu hoặc sai firmware. Tải lại đúng file theo link ở trên rồi chạy lại.
-echo  Firmware is missing or wrong. Download the exact files from the links above and run again.
+echo  Thiếu hoặc sai firmware. Tải đúng 3 file theo link ở bước trước rồi chạy lại.
+echo  Firmware is missing or wrong. Download the exact 3 files from the links shown before and run again.
 goto :end
 
 :no_python
@@ -194,16 +198,24 @@ echo  Boot from the card: hold the rear command dial button + Delete while switc
 :end
 echo.
 popd
-pause
+echo  ^>^> Nhấn phím bất kỳ để đóng cửa sổ / Press any key to close this window
+pause >nul
+if defined OLDCP chcp %OLDCP% <nul >nul
 endlocal
 exit /b
 
 :ask
-rem :ask VAR - read one answer into VAR under the original code page, then switch back to UTF-8.
-if defined OLDCP chcp %OLDCP% <nul >nul
-set "%~1="
-set /p "%~1=> "
-chcp 65001 <nul >nul
+rem :ask VAR "question" - print the question right above the input line, then read one answer into VAR.
+rem XT20_INPUT_CP is for automated tests only: set /p reads nothing under 65001 when input is redirected.
+echo.
+echo  ^>^> %~2
+if defined XT20_INPUT_CP chcp %XT20_INPUT_CP% <nul >nul
+set "ASK_V="
+set /p "ASK_V=   > "
+if defined XT20_INPUT_CP chcp 65001 <nul >nul
+rem Quotes go: a folder dragged or pasted into the window comes quoted when it has spaces.
+if defined ASK_V set "ASK_V=%ASK_V:"=%"
+set "%~1=%ASK_V%"
 exit /b 0
 
 :detect

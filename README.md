@@ -55,7 +55,9 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
 1. Nhấp đúp **`TaoThe-CreateCard.bat`**.
 2. Đọc điều khoản, gõ **`yes`**.
 3. Màn hình hiện link firmware; gõ `open` để mở các trang tải. Tải 3 file, ví dụ vào `Downloads`.
-4. Nhập thư mục chứa firmware. Công cụ kiểm SHA-256; trình duyệt có đổi tên file (`FWUP0015 (1).DAT`) cũng được.
+4. Chỉ nhấn Enter để công cụ tự tìm trong Downloads, Desktop và thư mục công cụ, hoặc gõ/dán/kéo thả thư mục chứa
+   firmware. Công cụ kiểm SHA-256; trình duyệt có đổi tên file (`FWUP0015 (1).DAT`) cũng được. Thiếu file thì nó hỏi
+   lại thư mục khác.
 5. Gõ **`yes`** để tạo thẻ. File thẻ nằm ở `out\card\`.
 6. Nếu muốn chép vào thẻ:
    - nhập ký tự ổ thẻ SD (thẻ phải là **FAT32**) rồi gõ **`yes`**;
@@ -155,7 +157,9 @@ A Windows tool that builds the **fast (SD boot v2)** card E9 for the **Fujifilm 
 1. Double-click **`TaoThe-CreateCard.bat`**.
 2. Read the terms and type **`yes`**.
 3. The firmware links appear; type `open` to open the download pages. Download the 3 files, e.g. into `Downloads`.
-4. Enter the firmware folder. The tool checks the SHA-256; browser-renamed files (`FWUP0015 (1).DAT`) are fine.
+4. Press Enter alone to search Downloads, Desktop and the tool's folder, or type, paste or drag the firmware folder.
+   The tool checks the SHA-256; browser-renamed files (`FWUP0015 (1).DAT`) are fine. If files are missing, it asks
+   for another folder.
 5. Type **`yes`** to build the card. The files appear in `out\card\`, with the SHA-256 values in the table above.
 6. To copy them to a card:
    - enter the SD card drive letter (the card must be **FAT32**) and type **`yes`**;

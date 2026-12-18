@@ -1,5 +1,6 @@
-﻿# check_firmware.ps1 -Dir FOLDER [-List firmware.tsv]
-# Find each firmware file listed in firmware.tsv inside FOLDER by size and SHA-256 (a browser may have renamed it,
+﻿# check_firmware.ps1 -Dir FOLDER[;FOLDER...] [-List firmware.tsv]
+# Find each firmware file listed in firmware.tsv inside the FOLDER(s) (';' between folders; missing ones are skipped)
+# by size and SHA-256 (a browser may have renamed it,
 # e.g. "FWUP0013 (1).DAT"), and print what was found. -Emit FILE also writes set "FW1..3=path" lines for the .bat. Exit code 0 when every file is found with the exact SHA-256, 1 otherwise.
 # Tìm từng file firmware trong firmware.tsv ở thư mục FOLDER theo kích thước và SHA-256; mã thoát 0 khi đủ cả.
 param(
@@ -17,12 +18,15 @@ function Get-Sha256([string]$Path) {
 }
 # Windows PowerShell 5.1 leaves $PSScriptRoot empty inside param() defaults, so the default list is set here.
 if (-not $List) { $List = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) '..\firmware.tsv' }
-if (-not (Test-Path -LiteralPath $Dir -PathType Container)) {
+$dirs = @($Dir -split ';' | ForEach-Object { $_.Trim().Trim('"') } | Where-Object { $_ } |
+         Where-Object { Test-Path -LiteralPath $_ -PathType Container })
+if (-not $dirs) {
     Write-Host "  [X] Không thấy thư mục / Folder not found: $Dir"
     exit 1
 }
+foreach ($d in $dirs) { Write-Host "  Tìm trong / Searching: $((Resolve-Path -LiteralPath $d).Path)" }
 $rows = Import-Csv -LiteralPath $List -Delimiter "`t"
-$files = Get-ChildItem -LiteralPath $Dir -File -ErrorAction SilentlyContinue
+$files = @($dirs | ForEach-Object { Get-ChildItem -LiteralPath $_ -File -ErrorAction SilentlyContinue })
 $missing = 0
 $found_paths = @()
 foreach ($row in $rows) {
@@ -41,7 +45,7 @@ foreach ($row in $rows) {
         if ($same) {
             Write-Host "  [X]  $label : có file cùng tên nhưng sai kích thước/SHA-256 (tải lại) / same name but wrong size or SHA-256 (download again)"
         } else {
-            Write-Host "  [X]  $label : chưa có trong thư mục / not in the folder"
+            Write-Host "  [X]  $label : chưa có trong thư mục / not in the folder(s)"
         }
         $missing++
     }
