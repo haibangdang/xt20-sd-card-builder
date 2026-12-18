@@ -1,0 +1,4 @@
+model	version	filename	size	sha256	repo_path	page	url
+X-T20	2.11	FWUP0013.DAT	53543984	b37faf524e6e2c72410e615a48feff05d6d2236f73f5cc6027c25863d7d48fad	firmware/xt20/2.11/original/FWUP0013.DAT	https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-t20/	https://dl.fujifilm-x.com/support/firmware/x-t20-211-c11o28bm/FWUP0013.DAT
+X-H1	2.15	FWUP0015.DAT	54407600	98187635e5b3e8356fbd9ad91d2d9b45863f2b451d8ce04f3a418d06e99646d0	firmware/xh1/2.15/original/FWUP0015.DAT	https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-h1/	https://dl.fujifilm-x.com/support/firmware/x-h1-215-og6u23as/FWUP0015.DAT
+X100VI	1.31	FPUPDATE.DAT	109251576	0d48d2ae26ac7ebab9b0e4cac56324807ec1ea8ae30df06b0b9e79066dc0a14a	firmware/x100vi/1.31/original/FPUPDATE.DAT	https://www.fujifilm-x.com/global/support/download/firmware/cameras/x100vi/	https://dl.fujifilm-x.com/support/firmware/x100vi-131-a7wr26ib/FPUPDATE.DAT

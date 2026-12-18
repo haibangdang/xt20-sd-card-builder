@@ -1,0 +1,8 @@
+# Python and text keep LF; the .bat is stored with CRLF as is (also in ZIP downloads); patches are binary.
+*.sh text eol=lf
+*.py text eol=lf
+*.tsv text eol=lf
+*.txt text eol=lf
+*.bat -text
+*.ps1 text eol=crlf
+*.xt20patch -text

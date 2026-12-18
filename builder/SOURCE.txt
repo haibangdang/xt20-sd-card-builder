@@ -1,0 +1,10 @@
+Builder files of release "e9" (X-T20 2.11: thẻ nhanh E9 (14/12/2026), 50 mod, nền cap26),
+exported by release.py export from haibangdang/xt20-card-builder-maintainer 19c880322ac862a90ba4c5f7396e17410839189d
+(packages/e9). Do not edit them here: change the maintainer repository and export again.
+Audit at export: no 16-byte window of these files occurs in the three firmware files.
+
+c00e8628d14fd917e5fac4521c58f8527605b59cd1a02e899e565e4026ce071d  build_card.py
+e8e8fe939d06287e461e3d1941606f10a7ebc771b404c414ed1571905069f2ac  xt20_sources.py
+05ad2a4f0af1a6ea915461d539ea3885ecef1ab92a99099d53fe188fdcbcf1c6  xt20_derive.py
+8c5f7b76436d1eda0138aa126071cd7bfc8af121879267b5a721fdbb149f1417  xt20_tables.py
+45db0ec345ed2567c17a5d548733c53ebf41a0c5a73b37bce48cc6ce1c8f2e43  xt20-211-e9.xt20patch

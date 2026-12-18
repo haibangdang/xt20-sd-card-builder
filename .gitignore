@@ -1,0 +1,14 @@
+# Built card files, firmware, photos and the local output stay out of the repository.
+out/
+*.BIN
+*.bin
+*.CUB
+*.cub
+*.DAT
+*.RAF
+*.raf
+*.JPG
+*.jpg
+*.IMG
+__pycache__/
+*.pyc

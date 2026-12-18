@@ -1,0 +1,45 @@
+ĐIỀU KHOẢN SỬ DỤNG / TERMS OF USE
+====================================================================
+
+1. Không chính thức / Unofficial
+   VI: Công cụ này và thẻ nó tạo ra KHÔNG phải của Fujifilm, không được Fujifilm
+       hỗ trợ hay chấp thuận. "Fujifilm" và "X-T20" là nhãn hiệu của Fujifilm.
+   EN: This tool and the card it builds are NOT made, supported or endorsed by
+       Fujifilm. "Fujifilm" and "X-T20" are trademarks of Fujifilm.
+
+2. Tự chịu rủi ro / At your own risk
+   VI: Thẻ chạy mã đã sửa đổi trên máy ảnh. Dùng sai có thể làm máy lỗi, mất dữ
+       liệu hoặc mất bảo hành. Không có bất kỳ bảo đảm nào.
+   EN: The card runs modified code on the camera. Misuse can make the camera fail,
+       lose data or void its warranty. There is NO warranty of any kind.
+
+3. Firmware của Fujifilm / Fujifilm firmware
+   VI: Công cụ KHÔNG kèm firmware. Bạn tự tải firmware từ trang chính thức của
+       Fujifilm và tuân theo điều khoản của Fujifilm. Các file chỉ được đọc trên
+       máy của bạn để dựng thẻ; không chia sẻ lại chúng.
+   EN: The tool does NOT include any firmware. You download it yourself from
+       Fujifilm's official site under Fujifilm's terms. The files are only read on
+       your computer to build the card; do not redistribute them.
+
+4. Mã của bản mod / The mod's code
+   VI: Phần lớn mã của thẻ (mã mod đã biên dịch trong builder\*.xt20patch) là
+       công sức của các tác giả upstream (xem CREDITS.md). Chỉ dùng cho bạn;
+       không phát tán lại gói này khi chưa được nhóm upstream đồng ý.
+   EN: Most of the card's code (the compiled mod in builder\*.xt20patch) is the
+       upstream authors' work (see CREDITS.md). It is for your own use; do not
+       redistribute this package without the upstream team's consent.
+
+5. Quy tắc an toàn / Safety rules
+   VI: - Chỉ dùng cho X-T20 đang chạy firmware 2.11.
+       - Không cập nhật firmware, không vào service mode khi thẻ mod còn trong máy.
+       - Không dùng Automatic Boot (thẻ này không hỗ trợ).
+       - Sao lưu thẻ SD trước khi chép file mới. Nếu máy lỗi: tắt máy, tháo thẻ,
+         bật lại bình thường (máy chạy firmware gốc).
+   EN: - Only for an X-T20 running firmware 2.11.
+       - Never update the firmware or enter service mode with the mod card inserted.
+       - Do not use Automatic Boot (this card does not support it).
+       - Back up the SD card before copying new files. If the camera misbehaves:
+         power off, remove the card, power on normally (stock firmware runs).
+
+Gõ yes nghĩa là bạn đã đọc và đồng ý các điều trên.
+Typing yes means you have read and accept the terms above.
