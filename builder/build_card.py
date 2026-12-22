@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Dựng thẻ SD NHANH (SD boot v2) E9 cho Fujifilm X-T20 (firmware 2.11) từ firmware gốc DO BẠN TỰ TẢI + bản vá.
-Builds the FAST (SD boot v2) card E9 for the Fujifilm X-T20 (firmware 2.11) from official firmware YOU download.
+"""Dựng thẻ SD NHANH (SD boot v2) E10 cho Fujifilm X-T20 (firmware 2.11) từ firmware gốc DO BẠN TỰ TẢI + bản vá.
+Builds the FAST (SD boot v2) card E10 for the Fujifilm X-T20 (firmware 2.11) from official firmware YOU download.
 
     python -I build_card.py FWUP0013.DAT FWUP0015.DAT FPUPDATE.DAT BAN_VA.xt20patch THU_MUC_XUAT [--dong-y]
 
@@ -65,8 +65,8 @@ def files_text():
 
 NOTICE = """
 ======================================================================
- THẺ SD NHANH (SD BOOT V2) E9 CHO FUJIFILM X-T20  (firmware máy: 2.11)
- FAST SD CARD (SD BOOT V2) E9 FOR THE FUJIFILM X-T20 (camera firmware 2.11)
+ THẺ SD NHANH (SD BOOT V2) E10 CHO FUJIFILM X-T20  (firmware máy: 2.11)
+ FAST SD CARD (SD BOOT V2) E10 FOR THE FUJIFILM X-T20 (camera firmware 2.11)
 ======================================================================
 BẠN PHẢI TỰ TẢI BA FILE CẬP NHẬT CHÍNH THỨC TỪ FUJIFILM VÀ ĐẶT CẠNH SCRIPT NÀY.
 YOU MUST DOWNLOAD THREE OFFICIAL UPDATE FILES FROM FUJIFILM, NEXT TO THIS SCRIPT:

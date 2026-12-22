@@ -1,4 +1,4 @@
-# X-T20 SD card builder: thẻ nhanh E9 / fast card E9
+# X-T20 SD card builder: thẻ nhanh E10 / fast card E10
 
 [Tiếng Việt](#tiếng-việt) · [English](#english) · [Ghi công / Credits](CREDITS.md) · [Điều khoản / Terms](TERMS.txt)
 
@@ -8,7 +8,7 @@
 
 ### Đây là gì
 
-Công cụ Windows tạo thẻ SD **nhanh (SD boot v2)** E9 cho **Fujifilm X-T20 chạy firmware 2.11**, gồm ba file
+Công cụ Windows tạo thẻ SD **nhanh (SD boot v2)** E10 cho **Fujifilm X-T20 chạy firmware 2.11**, gồm ba file
 `ffboot.bin`, `ffsys.bin` và `FMPATCH.BIN`, bằng Python trên máy bạn. Mất khoảng 15–20 giây.
 
 **Repo không chứa:**
@@ -20,12 +20,15 @@ Công cụ Windows tạo thẻ SD **nhanh (SD boot v2)** E9 cho **Fujifilm X-T20
 - Bạn tự tải 3 file firmware từ trang chính thức của Fujifilm.
 - `builder\build_card.py` (Python, chỉ dùng thư viện chuẩn) đọc 3 file đó để tính lại mọi dữ liệu cần lấy từ firmware,
   kể cả bảng màu 3D 235 KB của ETERNA BLEACH BYPASS, NOSTALGIC Neg. và REALA ACE (`builder\xt20_tables.py`).
-- Nó ghép với bản vá `builder\xt20-211-e9.xt20patch`, rồi kiểm SHA-256 từng file trước khi ghi.
+- Nó ghép với bản vá `builder\xt20-211-e10.xt20patch`, rồi kiểm SHA-256 từng file trước khi ghi.
 - `builder\` được xuất từ repo bảo trì riêng tư `haibangdang/xt20-card-builder-maintainer` bằng
-  `release.py export e9`. Lệnh này chỉ chép khi không đoạn 16 byte nào của các file trùng 3 file firmware. Commit
+  `release.py export e10`. Lệnh này chỉ chép khi không đoạn 16 byte nào của các file trùng 3 file firmware. Commit
   nguồn và SHA-256 từng file nằm trong [`builder/SOURCE.txt`](builder/SOURCE.txt).
 
-**Thẻ E9:** 50 mod trên nền cap26, menu gốc của máy (không giao diện Focal):
+**Mới trong E10 (22/12/2026):** sửa lỗi ảnh có vệt đen khi dùng AUTO ISO cùng hiệu ứng (COLOR CHROME, GRAIN, CLARITY…).
+Ai đang dùng E9 nên đổi sang E10. Chi tiết: [`docs/the-E10.md`](docs/the-E10.md).
+
+**Thẻ E10:** 50 mod trên nền cap26, menu gốc của máy (không giao diện Focal):
 
 | Tính năng | Ở đâu trên máy |
 |---|---|
@@ -70,7 +73,7 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
 |---|---:|---|
 | `ffboot.bin` | 71.680 | `e86c4a51ba658189f634abcfb0554d97c147c918289a3d25a2976a1881eab81d` |
 | `ffsys.bin` | 2.048 | `d72448807cd394f157e31f38f1fb8eac4f628b7ddb674fa1fc1c447c68103d8e` |
-| `FMPATCH.BIN` | 1.670.640 | `bcb7161e75f23e2d3c526cae6edaf46d148a40bd9d9eaa71558a340e475fde7a` |
+| `FMPATCH.BIN` | 1.670.640 | `24bf2f44ea62c2719b5d2ebad6ed3d634d5ad377d375c7445137263c4fc7157d` |
 
 ### Dùng trên máy
 
@@ -93,11 +96,11 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
   - `ffsys.bin`;
   - thông số 6 giả lập phim, 15 icon và 5 mô tả;
   - bảng màu 3D của ba film (235 KB), làm tròn đúng nên máy nào cũng ra cùng từng byte;
-  - 2.605 đoạn trùng firmware;
+  - 2.606 đoạn trùng firmware;
   - 326 byte gốc và CRC mà `FMPATCH.BIN` dùng để kiểm.
 - **Kiểm khi đóng gói:**
   - không đoạn 16 byte nào của bản vá trùng firmware;
-  - dựng lại ra đúng từng byte thẻ E9.
+  - dựng lại ra đúng từng byte thẻ E10.
 - **Giới hạn:** một số tham số thuật toán mà người làm mod giải mã từ firmware rồi viết thành số trong mã nguồn (luật
   COLOR CHROME, CLARITY, F-Log) nằm trong mã mod.
 - **Bản quyền:**
@@ -110,9 +113,10 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
 - **Công cụ:** chạy trọn trên Windows: điều khoản, kiểm firmware có file bị đổi tên, Python, tạo thẻ. Kết quả đúng
   từng byte, khoảng 15 giây. Dựng thử trên Linux ARM64 cũng ra đúng từng byte.
 - **Script chép thẻ:** đã thử việc từ chối ổ cứng và ổ không tồn tại. Chưa chép lên thẻ thật.
-- **Thẻ E9 trên giả lập:** khởi động tới màn hình chụp; menu EYE SENSOR DELAY, tiêu cự, LUT đúng; 11 ca AUTO ISO
-  sạch.
-- **Thẻ E9 trên máy:** chưa thử thời gian cảm biến mắt thật. E8 (khác E9 ở EYE SENSOR DELAY) đã chạy trên máy.
+- **Thẻ E10 trên giả lập:** khởi động từ thẻ SD, LUT, EYE SENSOR DELAY và bảng tiêu cự đều đạt. Khi cố ý ghi đè vùng nhớ mà firmware gốc
+  dùng lúc chụp, ảnh của E9 hỏng 40 % điểm ảnh, ảnh của E10 không đổi điểm nào. Giả lập không tự tạo ra vệt ngang như máy
+  thật.
+- **Thẻ E10 trên máy:** chưa thử AUTO ISO và thời gian cảm biến mắt thật. E8 (chưa có hai phần đó) đã chạy trên máy.
 
 ---
 
@@ -120,7 +124,7 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
 
 ### What this is
 
-A Windows tool that builds the **fast (SD boot v2)** card E9 for the **Fujifilm X-T20 on firmware 2.11**: `ffboot.bin`,
+A Windows tool that builds the **fast (SD boot v2)** card E10 for the **Fujifilm X-T20 on firmware 2.11**: `ffboot.bin`,
 `ffsys.bin` and `FMPATCH.BIN`, with Python on your computer. It takes about 15–20 seconds.
 
 **The repository holds no:**
@@ -132,12 +136,15 @@ A Windows tool that builds the **fast (SD boot v2)** card E9 for the **Fujifilm 
 - You download three official firmware files from Fujifilm.
 - `builder\build_card.py` (Python, standard library only) computes everything taken from the firmware from those
   files.
-- It combines that with the patch `builder\xt20-211-e9.xt20patch`, then checks each file's SHA-256 before writing it.
+- It combines that with the patch `builder\xt20-211-e10.xt20patch`, then checks each file's SHA-256 before writing it.
 - `builder\` is exported from the private maintainer repository `haibangdang/xt20-card-builder-maintainer` with
-  `release.py export e9`, which copies only when no 16-byte window of the files occurs in the three firmware files. The
+  `release.py export e10`, which copies only when no 16-byte window of the files occurs in the three firmware files. The
   source commit and each file's SHA-256 are in [`builder/SOURCE.txt`](builder/SOURCE.txt).
 
-**Card E9:** 50 mods on the cap26 base, using the camera's stock menus (no Focal UI). See the table above:
+**New in E10 (2026-12-22):** a fix for pictures with a black strip when AUTO ISO is used with effects (COLOR CHROME,
+GRAIN, CLARITY…). E9 users should move to E10. Details (Vietnamese): [`docs/the-E10.md`](docs/the-E10.md).
+
+**Card E10:** 50 mods on the cap26 base, using the camera's stock menus (no Focal UI). See the table above:
 - EYE SENSOR DELAY with 13 levels;
 - card LUTs in I.Q. > LUT;
 - HDR MERGE in RAW CONVERSION;
@@ -188,11 +195,11 @@ A Windows tool that builds the **fast (SD boot v2)** card E9 for the **Fujifilm 
   - `ffsys.bin`;
   - 6 film simulations' parameters, 15 icons and 5 descriptions;
   - three films' 3D colour tables (235 KB), correctly rounded so every computer gets the same bytes;
-  - 2,605 spans shared with the firmware;
+  - 2,606 spans shared with the firmware;
   - the 326 stock values and CRCs `FMPATCH.BIN` checks.
 - **Checked when the package was made:**
   - no 16-byte window of the patch occurs in any firmware image;
-  - the rebuild is byte-identical to card E9.
+  - the rebuild is byte-identical to card E10.
 - **Limit:** algorithm parameters that mod authors decoded from the firmware and wrote as numbers in their source
   (COLOR CHROME law, CLARITY, F-Log) are part of the mod code.
 - **Copyright:**
@@ -206,10 +213,11 @@ A Windows tool that builds the **fast (SD boot v2)** card E9 for the **Fujifilm 
 - **Tool:** run end to end on Windows: terms, firmware check with a renamed file, Python, build. Byte-identical
   result in about 15 seconds. A test build on Linux ARM64 is byte-identical as well.
 - **SD copy script:** refusal of a fixed drive and of a missing drive tested. It has not yet copied to a real card.
-- **Card E9 in the emulator:** boots to REC; EYE SENSOR DELAY menu, focal length and LUT checked; 11 AUTO ISO cases
-  clean.
-- **Card E9 on the camera:** real eye-sensor timing not yet tested. E8 (differs in EYE SENSOR DELAY) ran on the
-  camera.
+- **Card E10 in the emulator:** SD boot, LUTs, EYE SENSOR DELAY and the focal length table pass. With the memory that stock
+  uses while shooting overwritten on purpose, 40 % of the pixels of E9's picture change and none of E10's. The emulator
+  does not produce the camera's black band by itself.
+- **Card E10 on the camera:** AUTO ISO and real eye-sensor timing not yet tested. E8 (without those two changes) ran on
+  the camera.
 
 ---
 
@@ -219,9 +227,9 @@ A Windows tool that builds the **fast (SD boot v2)** card E9 for the **Fujifilm 
 TaoThe-CreateCard.bat   công cụ chính / the main tool (VI + EN)
 TERMS.txt, CREDITS.md   điều khoản, ghi công / terms, credits
 firmware.tsv            firmware cần tải: link, kích thước, SHA-256 / required firmware: links, size, SHA-256
-builder/                build_card.py, xt20_sources.py, xt20_derive.py, xt20_tables.py, xt20-211-e9.xt20patch,
+builder/                build_card.py, xt20_sources.py, xt20_derive.py, xt20_tables.py, xt20-211-e10.xt20patch,
                         SOURCE.txt (xuất từ repo bảo trì / exported from the maintainer repository)
 scripts/                check_firmware.ps1, copy_to_sd.ps1
-card/SHA256SUMS         mã băm thẻ E9 / card E9 hashes
-docs/the-E9.md          ghi chú thẻ E9 (tiếng Việt) / card E9 notes (Vietnamese)
+card/SHA256SUMS         mã băm thẻ E10 / card E10 hashes
+docs/the-E10.md          ghi chú thẻ E10 (tiếng Việt) / card E10 notes (Vietnamese)
 ```

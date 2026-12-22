@@ -1,9 +1,9 @@
 # Ghi công / Credits
 
-Thẻ E9 chủ yếu là công sức của cộng đồng upstream. Repo này chỉ chứa công cụ Windows, builder Python và bản vá
+Thẻ E10 chủ yếu là công sức của cộng đồng upstream. Repo này chỉ chứa công cụ Windows, builder Python và bản vá
 (mã mod đã biên dịch, không byte firmware nào). Mã nguồn nằm ở repo upstream và thuộc về các tác giả của nó.
 
-Card E9 is mostly the work of the upstream community. This repository only holds the Windows tool, the Python builder
+Card E10 is mostly the work of the upstream community. This repository only holds the Windows tool, the Python builder
 and the patch (the compiled mod, with no firmware byte). The sources live in the upstream repository and belong to
 their authors.
 
@@ -30,9 +30,11 @@ improyes, Abdullah, Junsu, Mikyle Couto, Philipp Molitor, Weaksignals.
 - VI: lịch sử upstream có 76 tác giả.
 - EN: the upstream history lists 76 authors.
 
-## Thay đổi riêng của thẻ E9 / Card E9's own changes
+## Thay đổi riêng của thẻ E10 / Card E10's own changes
 
-36 thay đổi trên nền cap26 `249184dba97` / 36 changes over the cap26 base `249184dba97`:
+37 thay đổi trên nền cap26 `249184dba97` / 37 changes over the cap26 base `249184dba97`:
+- **Marian Mularski (MariMul)**: the AUTO ISO fix (upstream `020f5eb380`): the effects' scratch memory moved off memory the
+  stock firmware uses while shooting.
 - **Globalnet626**: lib/clarity (8-row strips, segment scheduling).
 - **haibangdang**: the other 35. They add:
   - EYE SENSOR DELAY with 13 levels;
