@@ -111,11 +111,15 @@ where winget <nul >nul 2>nul
 if errorlevel 1 goto :no_python
 call :ask ANS "Gõ yes rồi Enter để cài Python 3.12 bằng winget, chỉ cho tài khoản này / Type yes, then Enter, to install Python 3.12 with winget for this account only"
 if /i not "%ANS%"=="yes" goto :no_python
-winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements
+rem --source winget: without it, a certificate error in the Microsoft Store source (msstore) stops the installation.
+winget install -e --id Python.Python.3.12 --source winget --scope user --accept-package-agreements --accept-source-agreements
+set "WINGET_RC=%errorlevel%"
 call :detect
-if not defined PY goto :python_restart
+if defined PY goto :have_python
+if not "%WINGET_RC%"=="0" goto :python_failed
+goto :python_restart
 :have_python
-for /f "delims=" %%v in ('%PY% -c "import platform; print(platform.python_version())" ^<nul') do echo  Python %%v: OK [%PY%]
+%PY% -c "import platform; print(' Python ' + platform.python_version() + ': OK')" <nul
 
 rem ------------------------------------------------------------ 4. build
 echo.
@@ -165,6 +169,15 @@ goto :end
 echo.
 echo  Cài Python 3 từ https://www.python.org/downloads/ (tick "Add python.exe to PATH"), rồi chạy lại file này.
 echo  Install Python 3 from https://www.python.org/downloads/ (tick "Add python.exe to PATH"), then run this file again.
+goto :end
+
+:python_failed
+echo.
+echo  CHƯA cài được Python: winget báo lỗi, xem ở trên. Cài bằng tay rồi chạy lại file này:
+echo  Python was NOT installed: winget reported an error, see above. Install it by hand, then run this file again:
+echo   1. Tải / Download: https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe
+echo   2. Mở file, tick "Add python.exe to PATH", bấm Install Now. / Open it, tick "Add python.exe to PATH", click Install Now.
+echo  Không cần tải lại 3 file firmware. / The 3 firmware files need no new download.
 goto :end
 
 :python_restart
