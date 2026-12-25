@@ -1,11 +1,11 @@
-Builder files of release "e14" (X-T20 2.11: thẻ nhanh E14 (23/12/2026), 52 mod, nền cap26, lấy nét pha và nhận diện mặt),
-exported by release.py export from haibangdang/xt20-card-builder-maintainer 5baa7325c7c9016e285c8f06500810fb977da227
-(packages/e14). Do not edit them here: change the maintainer repository and export again.
+Builder files of release "e17" (X-T20 2.11: thẻ nhanh E17 (24/12/2026), 52 mod, nền cap26, lấy nét pha, nhận diện mặt nhỏ và xa),
+exported by release.py export from haibangdang/xt20-card-builder-maintainer 5dee647a43a84e895fc8fcaa349900dc4c2e6d33
+(packages/e17). Do not edit them here: change the maintainer repository and export again.
 Audit at export: no 16-byte window of these files occurs in the three firmware files.
 
-eb42dcc9ab69d97fab4c8b82ac883a0fa31a2e6b4c7700f2d75ee5721d61a872  build_card.py
+9b47b4aed1bd1ee8330f712f90101972b7225917616ddf351093fe0aac4da19f  build_card.py
 e8e8fe939d06287e461e3d1941606f10a7ebc771b404c414ed1571905069f2ac  xt20_sources.py
 05ad2a4f0af1a6ea915461d539ea3885ecef1ab92a99099d53fe188fdcbcf1c6  xt20_derive.py
 8c5f7b76436d1eda0138aa126071cd7bfc8af121879267b5a721fdbb149f1417  xt20_tables.py
-5f2884451f2af6b3c5ff3f31e7ada186913d4889b02aef6d7587f89e33e4b6aa  xt20-211-e14.xt20patch
+52e11306da89c9a571310904eee84a884a041ae10c4541c08e874011295b1156  xt20-211-e17.xt20patch
 e8afd9575f1cebfd20752e1f0c0981042a5526a99a5df3b926c5e05035ec4136  LICENSE.yunet

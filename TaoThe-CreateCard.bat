@@ -1,6 +1,6 @@
 @echo off
-rem TaoThe-CreateCard.bat - X-T20 2.11 fast SD card E14 (SD boot v2). Vietnamese + English.
-rem Builds ffboot.bin, ffsys.bin and FMPATCH.BIN in about 15 seconds with Python, from builder\xt20-211-e14.xt20patch
+rem TaoThe-CreateCard.bat - X-T20 2.11 fast SD card E17 (SD boot v2). Vietnamese + English.
+rem Builds ffboot.bin, ffsys.bin and FMPATCH.BIN in about 15 seconds with Python, from builder\xt20-211-e17.xt20patch
 rem (no Fujifilm bytes) and the three Fujifilm firmware files the user downloads. Optional: copy them to an SD card.
 rem builder\ is exported from the maintainer repository (builder\SOURCE.txt).
 setlocal EnableExtensions DisableDelayedExpansion
@@ -11,7 +11,7 @@ set "OLDCP="
 for /f "tokens=*" %%a in ('chcp ^<nul') do for %%b in (%%a) do set "OLDCP=%%~b"
 set "OLDCP=%OLDCP:.=%"
 chcp 65001 <nul >nul
-title X-T20 SD card builder - E14
+title X-T20 SD card builder - E17
 pushd "%~dp0"
 rem A PSModulePath inherited from PowerShell 7 can break Windows PowerShell 5.1 module loading.
 set "PSModulePath="
@@ -20,8 +20,8 @@ set "OUTDIR=%~dp0out"
 set "CHECK=import sys; sys.exit(0 if sys.version_info[:2] >= (3, 8) else 1)"
 
 echo ====================================================================
-echo  Tạo thẻ SD nhanh cho Fujifilm X-T20, firmware 2.11 - thẻ E14
-echo  Fast SD card for the Fujifilm X-T20, firmware 2.11 - card E14
+echo  Tạo thẻ SD nhanh cho Fujifilm X-T20, firmware 2.11 - thẻ E17
+echo  Fast SD card for the Fujifilm X-T20, firmware 2.11 - card E17
 echo ====================================================================
 echo.
 echo  Công cụ sẽ / This tool will:
@@ -124,12 +124,12 @@ goto :python_restart
 rem ------------------------------------------------------------ 4. build
 echo.
 echo ====================================================================
-echo  Sẵn sàng tạo thẻ E14. / Ready to build card E14.
+echo  Sẵn sàng tạo thẻ E17. / Ready to build card E17.
 echo  Kết quả / Output: %OUTDIR%\card
 echo ====================================================================
 call :ask ANS "Gõ yes rồi Enter để tạo thẻ / Type yes, then Enter, to build the card"
 if /i not "%ANS%"=="yes" goto :declined
-%PY% -I "builder\build_card.py" "%FW1%" "%FW2%" "%FW3%" "builder\xt20-211-e14.xt20patch" "%OUTDIR%\card" --agree <nul
+%PY% -I "builder\build_card.py" "%FW1%" "%FW2%" "%FW3%" "builder\xt20-211-e17.xt20patch" "%OUTDIR%\card" --agree <nul
 if errorlevel 1 goto :build_failed
 
 rem ------------------------------------------------------------ 5. optional copy to the SD card

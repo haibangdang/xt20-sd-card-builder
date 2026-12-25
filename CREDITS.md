@@ -1,9 +1,9 @@
 # Ghi công / Credits
 
-Thẻ E14 chủ yếu là công sức của cộng đồng upstream. Repo này chỉ chứa công cụ Windows, builder Python và bản vá
+Thẻ E17 chủ yếu là công sức của cộng đồng upstream. Repo này chỉ chứa công cụ Windows, builder Python và bản vá
 (mã mod đã biên dịch, không byte firmware nào). Mã nguồn nằm ở repo upstream và thuộc về các tác giả của nó.
 
-Card E14 is mostly the work of the upstream community. This repository only holds the Windows tool, the Python builder
+Card E17 is mostly the work of the upstream community. This repository only holds the Windows tool, the Python builder
 and the patch (the compiled mod, with no firmware byte). The sources live in the upstream repository and belong to
 their authors.
 
@@ -30,13 +30,13 @@ improyes, Abdullah, Junsu, Mikyle Couto, Philipp Molitor, Weaksignals.
 - VI: lịch sử upstream có 76 tác giả.
 - EN: the upstream history lists 76 authors.
 
-## Thay đổi riêng của thẻ E14 / Card E14's own changes
+## Thay đổi riêng của thẻ E17 / Card E17's own changes
 
-43 thay đổi trên nền cap26 `249184dba97` / 43 changes over the cap26 base `249184dba97`:
+46 thay đổi trên nền cap26 `249184dba97` / 46 changes over the cap26 base `249184dba97`:
 - **Marian Mularski (MariMul)**: the AUTO ISO fix (upstream `020f5eb380`): the effects' scratch memory moved off memory the
   stock firmware uses while shooting.
 - **Globalnet626**: lib/clarity (8-row strips, segment scheduling).
-- **haibangdang**: the other 41. They add:
+- **haibangdang**: the other 44. They add:
   - PHASE AF RANGE, AF-S PHASE RETRY, AI FACE CHECK and FAR FACE SEARCH;
   - EYE SENSOR DELAY with 13 levels;
   - the LUT picker in the stock I.Q. menu;
@@ -46,9 +46,10 @@ improyes, Abdullah, Junsu, Mikyle Couto, Philipp Molitor, Weaksignals.
   - ULTRAFINE display, F-LOG with DR200/400, build fixes.
 
 - **MariMul**: also found the light limit that keeps an AF-C half press from using phase detection, and measured the contrast
-  search on a camera (upstream #4685, #4650). E14 uses that finding with its own code. MariMul's review of upstream #4552 led to the
+  search on a camera (upstream #4685, #4650). The card uses that finding with its own code. MariMul's review of upstream #4552 led to the
   HDR MERGE and FACE SELECT fixes in E14.
-- **YuNet-s**, the network behind AI FACE CHECK, by Shiqi Yu and others: BSD 3-Clause, `builder/LICENSE.yunet`. E14 runs an
+- **opok**: the fix that keeps FACE SELECT and SNAP FOCUS on an Fn button after a power cycle (upstream #4740), in E17.
+- **YuNet-s**, the network behind AI FACE CHECK, by Shiqi Yu and others: BSD 3-Clause, `builder/LICENSE.yunet`. The card runs an
   integer version of it.
 
 - **haibangdang**: also the Windows tool, the Python builder, the user-side film-table computation
