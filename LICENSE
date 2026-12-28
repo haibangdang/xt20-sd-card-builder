@@ -1,0 +1,66 @@
+X-T20 SD card builder - license
+===============================
+
+This repository is source-available. It is not open source as a whole: the tool and the mod package have different terms.
+Files are listed by path; "you" is anyone who downloads or uses them.
+
+
+PART 1 - THE TOOL (MIT License)
+-------------------------------
+Files: TaoThe-CreateCard.bat, scripts/, builder/build_card.py, builder/xt20_sources.py, builder/SOURCE.txt, firmware.tsv,
+card/SHA256SUMS
+
+Copyright (c) 2026 haibangdang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+PART 2 - THE MOD PACKAGE (personal use, no redistribution)
+----------------------------------------------------------
+Files: builder/*.xt20patch, builder/xt20_derive.py, builder/xt20_tables.py, and every file the tool builds with them
+(ffboot.bin, ffsys.bin, FMPATCH.BIN), called "the Package" below.
+
+The Package is mostly the work of the upstream authors named in CREDITS.md, who keep all their rights. This part covers only
+the rights haibangdang holds. It grants nothing on behalf of the upstream authors or of Fujifilm.
+
+You may, free of charge and for your own use:
+  - download the Package from this repository;
+  - build a card with it from firmware you downloaded from Fujifilm yourself;
+  - use that card on cameras you own or are allowed to use;
+  - change it for your own use.
+Photographs and videos you take with it are yours, for any use.
+
+You may not, without written permission:
+  - share, upload, publish, mirror or sell the Package or a changed version of it, in whole or in part;
+  - share the files the tool builds (ffboot.bin, ffsys.bin, FMPATCH.BIN), in any form, including an SD card or a disk image
+    with them on it. Unlike this repository, they contain data from Fujifilm's firmware;
+  - offer cameras or cards with the Package installed for sale, or charge for installing it.
+
+To share it, send people the address of this repository.
+
+Viewing and forking this repository on GitHub, as GitHub's Terms of Service allow, is not a breach of this part. These terms
+do not limit rights that the law gives you and that cannot be waived. Your permission ends if you break these terms, and
+returns if you stop and correct it within 30 days of being told.
+
+THE PACKAGE IS EXPERIMENTAL AND COMES "AS IS", WITHOUT WARRANTY OF ANY KIND. AS FAR AS THE LAW ALLOWS, THE AUTHORS ARE NOT
+LIABLE FOR ANY DAMAGE ARISING FROM ITS USE, INCLUDING DAMAGE TO A CAMERA, LOST DATA OR A LOST WARRANTY.
+
+
+PART 3 - THIRD-PARTY CODE
+-------------------------
+The Package contains code under the MIT and BSD 3-Clause licenses. THIRD-PARTY-NOTICES.txt has their notices. Those licenses
+apply to that code instead of Part 2.
+
+
+Documentation (README.md, CREDITS.md, TERMS.txt, docs/): copyright (c) 2026 haibangdang. You may quote it with a link.

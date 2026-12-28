@@ -1,6 +1,13 @@
 # X-T20 SD card builder: thẻ nhanh E22b / fast card E22b
 
-[Tiếng Việt](#tiếng-việt) · [English](#english) · [Ghi công / Credits](CREDITS.md) · [Điều khoản / Terms](TERMS.txt)
+[Tiếng Việt](#tiếng-việt) · [English](#english) · [Ghi công / Credits](CREDITS.md) · [Điều khoản / Terms](TERMS.txt) ·
+[Giấy phép / License](LICENSE)
+
+> **Không chia sẻ `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` sau khi dựng.** Ba file này có dữ liệu từ firmware của Fujifilm. Muốn chia
+> sẻ thì gửi link repo này.
+>
+> **Do not share `ffboot.bin`, `ffsys.bin` or `FMPATCH.BIN` after building them.** They contain data from Fujifilm's firmware. Share the
+> link to this repository instead.
 
 ---
 
@@ -81,6 +88,7 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
    - nhập ký tự ổ thẻ SD (thẻ phải là **FAT32**) rồi gõ **`yes`**;
    - 3 file cũ trên thẻ được sao lưu trước vào `out\sd-backup-…`;
    - công cụ không định dạng, không xoá gì.
+7. **Giữ ba file vừa dựng cho riêng bạn**, xem [Giấy phép và chia sẻ](#giấy-phép-và-chia-sẻ).
 
 **Kết quả đúng:**
 
@@ -108,7 +116,8 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
   - các hiệu chỉnh màu của cộng đồng, dưới dạng độ lệch;
   - các tham số mà cộng đồng khớp cho luật màu của REALA ACE;
   - mạng dò mặt YuNet-s (BSD 3-Clause, [`builder/LICENSE.yunet`](builder/LICENSE.yunet));
-  - bảng so sánh khuôn mặt 10 KB của FACE RECOGNITION: số thống kê tính từ ảnh công khai (LFW), không chứa ảnh nào.
+  - bảng so sánh khuôn mặt 10 KB của FACE RECOGNITION: số thống kê tính từ ảnh công khai (LFW), không chứa ảnh nào;
+  - bốn thư viện MIT: microtar, QR Code generator, jsmn, json_schema_to_c ([`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt)).
 - **Máy bạn tự tính lại:**
   - `ffsys.bin`;
   - thông số 6 giả lập phim, 15 icon và 5 mô tả;
@@ -120,10 +129,22 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
   - dựng lại ra đúng từng byte thẻ E22b.
 - **Giới hạn:** một số tham số thuật toán mà người làm mod giải mã từ firmware rồi viết thành số trong mã nguồn (luật
   COLOR CHROME, CLARITY, F-Log) nằm trong mã mod.
-- **Bản quyền:**
-  - Fujifilm: repo không mang byte firmware nào; mỗi người tự tải firmware và chỉ đọc nó trên máy mình.
-  - Mã mod đã biên dịch trong bản vá, và phép tính bảng phim trong `xt20_tables.py`, là công sức của các tác giả
-    upstream ([CREDITS.md](CREDITS.md)). Chỉ dùng cho bạn; không phát tán khi chưa được nhóm upstream đồng ý.
+
+### Giấy phép và chia sẻ
+
+Toàn văn: [`LICENSE`](LICENSE). Repo này cho xem mã, nhưng không phải tất cả đều là mã nguồn mở.
+
+| Phần | Bạn được làm gì |
+|---|---|
+| **Công cụ:** `TaoThe-CreateCard.bat`, `scripts\`, `build_card.py`, `xt20_sources.py` | Giấy phép MIT: dùng, sửa, phân phối tự do |
+| **Gói mod:** bản vá `.xt20patch`, `xt20_derive.py`, `xt20_tables.py` | Miễn phí cho cá nhân. Không phân phối lại, không bán |
+| **File dựng ra:** `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` | Chỉ dùng cho máy của bạn. **Không chia sẻ** |
+
+- **Vì sao không chia sẻ file dựng ra:** repo không mang byte firmware nào, nhưng ba file này thì có, vì công cụ lấy dữ liệu từ firmware
+  bạn tải. Đừng gửi, đăng lên mạng hay bán chúng, kể cả trong thẻ SD hoặc file nén.
+- **Muốn giới thiệu cho người khác:** gửi link repo này để họ tự tải firmware và tự dựng.
+- **Phần của upstream:** mã mod đã biên dịch và phép tính bảng phim chủ yếu là công sức của các tác giả upstream
+  ([CREDITS.md](CREDITS.md)). Họ giữ mọi quyền của mình; giấy phép ở đây chỉ nói về phần của haibangdang.
 
 ### Tình trạng kiểm thử
 
@@ -211,6 +232,7 @@ The focus and face rows are in AF/MF SETTING, OFF by default:
    - enter the SD card drive letter (the card must be **FAT32**) and type **`yes`**;
    - the 3 old files on the card are backed up first to `out\sd-backup-…`;
    - nothing is formatted or deleted.
+7. **Keep the three built files to yourself**, see [License and sharing](#license-and-sharing).
 
 ### On the camera
 
@@ -231,7 +253,8 @@ The focus and face rows are in AF/MF SETTING, OFF by default:
   - community colour calibrations as differences;
   - the parameters the community fitted for REALA ACE's colour law;
   - the YuNet-s face detection network (BSD 3-Clause, [`builder/LICENSE.yunet`](builder/LICENSE.yunet));
-  - a 10 KB table for FACE RECOGNITION's comparison: statistics computed from public photographs (LFW), with no picture in it.
+  - a 10 KB table for FACE RECOGNITION's comparison: statistics computed from public photographs (LFW), with no picture in it;
+  - four MIT libraries: microtar, QR Code generator, jsmn and json_schema_to_c ([`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt)).
 - **Your computer computes:**
   - `ffsys.bin`;
   - 6 film simulations' parameters, 15 icons and 5 descriptions;
@@ -243,11 +266,22 @@ The focus and face rows are in AF/MF SETTING, OFF by default:
   - the rebuild is byte-identical to card E22b.
 - **Limit:** algorithm parameters that mod authors decoded from the firmware and wrote as numbers in their source
   (COLOR CHROME law, CLARITY, F-Log) are part of the mod code.
-- **Copyright:**
-  - Fujifilm: the repository carries no firmware byte; everyone downloads the firmware and reads it only on their own
-    computer.
-  - The compiled mod code in the patch, and the film-table arithmetic in `xt20_tables.py`, are the upstream authors'
-    work ([CREDITS.md](CREDITS.md)). It is for your own use; do not redistribute it without the upstream team's consent.
+
+### License and sharing
+
+Full text: [`LICENSE`](LICENSE). The repository is source-available, but not all of it is open source.
+
+| Part | What you may do |
+|---|---|
+| **The tool:** `TaoThe-CreateCard.bat`, `scripts\`, `build_card.py`, `xt20_sources.py` | MIT License: use, change and redistribute freely |
+| **The mod package:** the `.xt20patch` file, `xt20_derive.py`, `xt20_tables.py` | Free for personal use. No redistribution, no sale |
+| **The built files:** `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` | For your own camera only. **Do not share them** |
+
+- **Why the built files must not be shared:** the repository carries no firmware byte, but these three files do, because the tool takes
+  data from the firmware you downloaded. Do not send, upload or sell them, including on an SD card or in an archive.
+- **To recommend the card to others:** send them the link to this repository, so they download the firmware and build their own.
+- **The upstream part:** the compiled mod and the film-table arithmetic are mostly the upstream authors' work
+  ([CREDITS.md](CREDITS.md)). They keep all their rights; the license here covers only haibangdang's part.
 
 ### Test status
 
@@ -269,6 +303,8 @@ The focus and face rows are in AF/MF SETTING, OFF by default:
 ```
 TaoThe-CreateCard.bat   công cụ chính / the main tool (VI + EN)
 TERMS.txt, CREDITS.md   điều khoản, ghi công / terms, credits
+LICENSE                 giấy phép / license
+THIRD-PARTY-NOTICES.txt giấy phép của thư viện trong thẻ / licenses of the libraries in the card
 firmware.tsv            firmware cần tải: link, kích thước, SHA-256 / required firmware: links, size, SHA-256
 builder/                build_card.py, xt20_sources.py, xt20_derive.py, xt20_tables.py, xt20-211-e22b.xt20patch,
                         LICENSE.yunet, SOURCE.txt (xuất từ repo bảo trì / exported from the maintainer repository)

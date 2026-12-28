@@ -207,6 +207,17 @@ echo.
 echo  File thẻ / Card files: %OUTDIR%\card
 echo  Bật máy bằng thẻ: giữ nút vòng xoay sau + Delete khi bật. Chỉ firmware 2.11.
 echo  Boot from the card: hold the rear command dial button + Delete while switching on. Firmware 2.11 only.
+echo.
+echo ====================================================================
+echo  CẢNH BÁO: KHÔNG CHIA SẺ 3 FILE NÀY / WARNING: DO NOT SHARE THESE 3 FILES
+echo ====================================================================
+echo  ffboot.bin, ffsys.bin, FMPATCH.BIN có dữ liệu từ firmware của Fujifilm và mã của các tác giả upstream.
+echo  Chỉ dùng cho máy của bạn. Đừng gửi, đăng lên mạng hay bán, kể cả trong thẻ SD hoặc file nén.
+echo  Ai muốn dùng thì gửi link này để họ tự dựng:
+echo  They contain data from Fujifilm's firmware and the upstream authors' code, for your own camera only.
+echo  Do not send, upload or sell them, including on an SD card or in an archive.
+echo  Send people this link so they can build their own:
+echo    https://github.com/haibangdang/xt20-sd-card-builder
 
 :end
 echo.

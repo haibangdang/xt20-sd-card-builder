@@ -55,6 +55,8 @@ improyes, Abdullah, Junsu, Mikyle Couto, Philipp Molitor, Weaksignals.
 - **pif0**: the film name colours (upstream #5023, X-T4). The card draws them with its own code over the stock menu.
 - **YuNet-s**, the network behind AI FACE CHECK, by Shiqi Yu and others: BSD 3-Clause, `builder/LICENSE.yunet`. The card runs an
   integer version of it.
+- **Libraries inside the compiled mod**, all under the MIT License: microtar (rxi), QR Code generator (Project Nayuki), jsmn (Serge
+  Zaitsev) and json_schema_to_c (Alex Badics). Their notices are in [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
 
 - **haibangdang**: also the Windows tool, the Python builder, the user-side film-table computation
   (`builder/xt20_tables.py`, a standard-library rewrite of the upstream table builder's arithmetic) and the patch
