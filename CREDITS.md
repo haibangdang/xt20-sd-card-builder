@@ -1,9 +1,9 @@
 # Ghi công / Credits
 
-Thẻ E17 chủ yếu là công sức của cộng đồng upstream. Repo này chỉ chứa công cụ Windows, builder Python và bản vá
+Thẻ E22b chủ yếu là công sức của cộng đồng upstream. Repo này chỉ chứa công cụ Windows, builder Python và bản vá
 (mã mod đã biên dịch, không byte firmware nào). Mã nguồn nằm ở repo upstream và thuộc về các tác giả của nó.
 
-Card E17 is mostly the work of the upstream community. This repository only holds the Windows tool, the Python builder
+Card E22b is mostly the work of the upstream community. This repository only holds the Windows tool, the Python builder
 and the patch (the compiled mod, with no firmware byte). The sources live in the upstream repository and belong to
 their authors.
 
@@ -30,14 +30,15 @@ improyes, Abdullah, Junsu, Mikyle Couto, Philipp Molitor, Weaksignals.
 - VI: lịch sử upstream có 76 tác giả.
 - EN: the upstream history lists 76 authors.
 
-## Thay đổi riêng của thẻ E17 / Card E17's own changes
+## Thay đổi riêng của thẻ E22b / Card E22b's own changes
 
-46 thay đổi trên nền cap26 `249184dba97` / 46 changes over the cap26 base `249184dba97`:
+53 thay đổi trên nền cap26 `249184dba97` / 53 changes over the cap26 base `249184dba97`:
 - **Marian Mularski (MariMul)**: the AUTO ISO fix (upstream `020f5eb380`): the effects' scratch memory moved off memory the
   stock firmware uses while shooting.
 - **Globalnet626**: lib/clarity (8-row strips, segment scheduling).
-- **haibangdang**: the other 44. They add:
+- **haibangdang**: the other 51. They add:
   - PHASE AF RANGE, AF-S PHASE RETRY, AI FACE CHECK and FAR FACE SEARCH;
+  - FACE RECOGNITION, the menu pages with columns, BATTERY LOG, and the fix for settings lost between sessions;
   - EYE SENSOR DELAY with 13 levels;
   - the LUT picker in the stock I.Q. menu;
   - HDR MERGE in RAW CONVERSION;
@@ -48,7 +49,10 @@ improyes, Abdullah, Junsu, Mikyle Couto, Philipp Molitor, Weaksignals.
 - **MariMul**: also found the light limit that keeps an AF-C half press from using phase detection, and measured the contrast
   search on a camera (upstream #4685, #4650). The card uses that finding with its own code. MariMul's review of upstream #4552 led to the
   HDR MERGE and FACE SELECT fixes in E14.
-- **opok**: the fix that keeps FACE SELECT and SNAP FOCUS on an Fn button after a power cycle (upstream #4740), in E17.
+- **opok**: the fix that keeps FACE SELECT and SNAP FOCUS on an Fn button after a power cycle (upstream #4740), since E17.
+- **chris-rudmin** and the other authors of upstream's `interval-timer`: INTERVAL PRIORITY MODE and INTERVAL TIMER EXP SMOOTHING; the
+  card has an X-T20 version.
+- **pif0**: the film name colours (upstream #5023, X-T4). The card draws them with its own code over the stock menu.
 - **YuNet-s**, the network behind AI FACE CHECK, by Shiqi Yu and others: BSD 3-Clause, `builder/LICENSE.yunet`. The card runs an
   integer version of it.
 
