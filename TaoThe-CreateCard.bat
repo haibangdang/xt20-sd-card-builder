@@ -56,15 +56,12 @@ echo  Đọc điều khoản của Fujifilm trên trang tải. / Read Fujifilm's
 echo.
 echo  [1] X-T20  Ver.2.11  FWUP0013.DAT   53.543.984 byte
 echo      Trang / Page: https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-t20/
-echo      File:         https://dl.fujifilm-x.com/support/firmware/x-t20-211-c11o28bm/FWUP0013.DAT
 echo.
 echo  [2] X-H1   Ver.2.15  FWUP0015.DAT   54.407.600 byte
 echo      Trang / Page: https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-h1/
-echo      File:         https://dl.fujifilm-x.com/support/firmware/x-h1-215-og6u23as/FWUP0015.DAT
 echo.
 echo  [3] X100VI Ver.1.31  FPUPDATE.DAT  109.251.576 byte
 echo      Trang / Page: https://www.fujifilm-x.com/global/support/download/firmware/cameras/x100vi/
-echo      File:         https://dl.fujifilm-x.com/support/firmware/x100vi-131-a7wr26ib/FPUPDATE.DAT
 echo.
 echo  X-H1 và X100VI chỉ được đọc trên máy tính để tính dữ liệu giả lập phim; không chép vào thẻ,
 echo  không dùng để cập nhật máy nào. Máy X-T20 của bạn phải đang chạy firmware 2.11.

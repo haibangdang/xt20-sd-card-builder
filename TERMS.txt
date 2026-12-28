@@ -9,17 +9,24 @@
 
 2. Tự chịu rủi ro / At your own risk
    VI: Thẻ chạy mã đã sửa đổi trên máy ảnh. Dùng sai có thể làm máy lỗi, mất dữ
-       liệu hoặc mất bảo hành. Không có bất kỳ bảo đảm nào.
+       liệu hoặc mất bảo hành. Không có bất kỳ bảo đảm nào. Ngày 14/12/2026
+       Fujifilm đã chính thức khuyên không dùng phần mềm sửa đổi, và nói bảo
+       hành có thể hết hiệu lực.
    EN: The card runs modified code on the camera. Misuse can make the camera fail,
-       lose data or void its warranty. There is NO warranty of any kind.
+       lose data or void its warranty. There is NO warranty of any kind. On
+       December 14, 2026 Fujifilm officially advised against modified software and
+       said that its warranty may be voided.
+   https://www.fujifilm-x.com/global/news/important-notice-regarding-software-modification-tools/
 
 3. Firmware của Fujifilm / Fujifilm firmware
    VI: Công cụ KHÔNG kèm firmware. Bạn tự tải firmware từ trang chính thức của
        Fujifilm và tuân theo điều khoản của Fujifilm. Các file chỉ được đọc trên
-       máy của bạn để dựng thẻ; không chia sẻ lại chúng.
+       máy của bạn để dựng thẻ; không chia sẻ lại chúng. Nếu điều khoản đó hoặc
+       luật nơi bạn sống không cho phép, đừng dùng công cụ này.
    EN: The tool does NOT include any firmware. You download it yourself from
        Fujifilm's official site under Fujifilm's terms. The files are only read on
-       your computer to build the card; do not redistribute them.
+       your computer to build the card; do not redistribute them. If those terms,
+       or the law where you live, do not allow this use, do not use this tool.
 
 4. Giấy phép / License
    VI: Toàn văn ở file LICENSE. Công cụ (file .bat, scripts, build_card.py) theo

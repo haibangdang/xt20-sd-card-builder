@@ -64,8 +64,16 @@ improyes, Abdullah, Junsu, Mikyle Couto, Philipp Molitor, Weaksignals.
 
 ## Fujifilm
 
-- VI: "Fujifilm", "X-T20", "X-H1", "X100VI" là nhãn hiệu của Fujifilm. Firmware thuộc về Fujifilm, không nằm trong repo
-  này; người dùng tự tải từ trang chính thức. Dự án không liên quan và không được Fujifilm chấp thuận.
-- EN: "Fujifilm", "X-T20", "X-H1" and "X100VI" are Fujifilm trademarks. The firmware belongs to Fujifilm, is not in
-  this repository, and users download it from Fujifilm's official site. This project is not affiliated with or
-  endorsed by Fujifilm.
+- VI: "Fujifilm", "X-T20", "X-H1", "X100VI" và tên các giả lập phim (như ETERNA, REALA ACE, NOSTALGIC Neg.) là của Fujifilm. Chúng chỉ
+  được nhắc tới để nói rõ máy nào, kiểu màu nào. Các kiểu màu thêm trên thẻ là bản phỏng, không phải giả lập phim của Fujifilm. Firmware
+  thuộc về Fujifilm, không nằm trong repo này; người dùng tự tải từ trang chính thức. Dự án không liên quan và không được Fujifilm chấp
+  thuận.
+- EN: "Fujifilm", "X-T20", "X-H1", "X100VI" and the film simulation names (such as ETERNA, REALA ACE, NOSTALGIC Neg.) belong to Fujifilm.
+  They appear only to say which camera or which look is meant. The extra looks on the card are approximations, not Fujifilm's film
+  simulations. The firmware belongs to Fujifilm, is not in this repository, and users download it from Fujifilm's official site. This
+  project is not affiliated with or endorsed by Fujifilm.
+
+## Chủ sở hữu quyền / Rights holders
+
+- VI: nếu bạn giữ quyền với nội dung nào ở đây và muốn sửa hoặc gỡ nó, hãy mở một issue. Yêu cầu sẽ được xem sớm.
+- EN: if you hold rights in anything here and want it changed or removed, please open an issue. It will be looked at promptly.

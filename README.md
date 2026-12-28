@@ -3,6 +3,14 @@
 [Tiếng Việt](#tiếng-việt) · [English](#english) · [Ghi công / Credits](CREDITS.md) · [Điều khoản / Terms](TERMS.txt) ·
 [Giấy phép / License](LICENSE)
 
+> **Không phải sản phẩm của Fujifilm.** Fujifilm không làm, không hỗ trợ và không chấp thuận công cụ này. Ngày 14/12/2026 hãng khuyên
+> không dùng phần mềm sửa đổi: máy có thể hỏng vĩnh viễn, ảnh có thể mất, bảo hành có thể hết hiệu lực. Hãy đọc
+> [thông báo của Fujifilm](https://www.fujifilm-x.com/global/news/important-notice-regarding-software-modification-tools/) trước khi dùng.
+>
+> **Not a Fujifilm product.** Fujifilm does not make, support or endorse this tool. On December 14, 2026 it advised customers not to use
+> modified software: the camera may be permanently damaged, pictures may be lost and the warranty may be voided. Read
+> [Fujifilm's notice](https://www.fujifilm-x.com/global/news/important-notice-regarding-software-modification-tools/) first.
+
 > **Không chia sẻ `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` sau khi dựng.** Ba file này có dữ liệu từ firmware của Fujifilm. Muốn chia
 > sẻ thì gửi link repo này.
 >
@@ -19,12 +27,13 @@ Công cụ Windows tạo thẻ SD **nhanh (SD boot v2)** E22b cho **Fujifilm X-T
 `ffboot.bin`, `ffsys.bin` và `FMPATCH.BIN`, bằng Python trên máy bạn. Mất khoảng 15–20 giây.
 
 **Repo không chứa:**
-- firmware hay byte nào của Fujifilm, kể cả dữ liệu tính ra từ firmware;
+- file firmware nào của Fujifilm, hay đoạn nào từ 16 byte trở lên trùng với ba firmware cần dùng, trừ chữ thông thường và
+  dãy lặp (đã quét mọi file);
 - ảnh chụp giao diện của máy;
 - mã nguồn upstream hay patch trên mã nguồn đó.
 
 **Cách tạo thẻ:**
-- Bạn tự tải 3 file firmware từ trang chính thức của Fujifilm.
+- Bạn tự tải 3 file firmware từ trang chính thức của Fujifilm, theo điều khoản của họ.
 - `builder\build_card.py` (Python, chỉ dùng thư viện chuẩn) đọc 3 file đó để tính lại mọi dữ liệu cần lấy từ firmware,
   kể cả bảng màu 3D 235 KB của ETERNA BLEACH BYPASS, NOSTALGIC Neg. và REALA ACE (`builder\xt20_tables.py`).
 - Nó ghép với bản vá `builder\xt20-211-e22b.xt20patch`, rồi kiểm SHA-256 từng file trước khi ghi.
@@ -58,7 +67,7 @@ Công cụ Windows tạo thẻ SD **nhanh (SD boot v2)** E22b cho **Fujifilm X-T
 | LUT từ thẻ (`FUJIMOD\LUTS\*.cube`) | I.Q. > LUT |
 | HDR MERGE: ghép bộ AE BKT 3 khung | Khi RAW CONVERSION |
 | Hiện tiêu cự theo vòng zoom | Live view / EVF / PLAY |
-| 7 giả lập phim thêm, CLARITY, COLOR CHROME, GRAIN, HALATION, recipe… | I.Q., SET UP |
+| 7 kiểu màu phim thêm (bản phỏng, không phải giả lập phim chính hãng), CLARITY, COLOR CHROME, GRAIN, HALATION, recipe… | I.Q., SET UP |
 
 ### Cần có
 
@@ -66,11 +75,13 @@ Công cụ Windows tạo thẻ SD **nhanh (SD boot v2)** E22b cho **Fujifilm X-T
 - **Python 3.8+.** Nếu máy chưa có, file `.bat` đề nghị cài bằng winget.
 - **Ba file firmware** tải từ Fujifilm (mã SHA-256 nằm trong [`firmware.tsv`](firmware.tsv)):
 
-| Máy | Phiên bản | File | Byte | Trang chính thức | Link file |
-|---|---|---|---:|---|---|
-| X-T20 | 2.11 | `FWUP0013.DAT` | 53.543.984 | [x-t20](https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-t20/) | [FWUP0013.DAT](https://dl.fujifilm-x.com/support/firmware/x-t20-211-c11o28bm/FWUP0013.DAT) |
-| X-H1 | 2.15 | `FWUP0015.DAT` | 54.407.600 | [x-h1](https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-h1/) | [FWUP0015.DAT](https://dl.fujifilm-x.com/support/firmware/x-h1-215-og6u23as/FWUP0015.DAT) |
-| X100VI | 1.31 | `FPUPDATE.DAT` | 109.251.576 | [x100vi](https://www.fujifilm-x.com/global/support/download/firmware/cameras/x100vi/) | [FPUPDATE.DAT](https://dl.fujifilm-x.com/support/firmware/x100vi-131-a7wr26ib/FPUPDATE.DAT) |
+| Máy | Phiên bản | File | Byte | Trang chính thức |
+|---|---|---|---:|---|
+| X-T20 | 2.11 | `FWUP0013.DAT` | 53.543.984 | [x-t20](https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-t20/) |
+| X-H1 | 2.15 | `FWUP0015.DAT` | 54.407.600 | [x-h1](https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-h1/) |
+| X100VI | 1.31 | `FPUPDATE.DAT` | 109.251.576 | [x100vi](https://www.fujifilm-x.com/global/support/download/firmware/cameras/x100vi/) |
+
+Hãy đọc điều khoản của Fujifilm trên trang tải. Nếu điều khoản đó hoặc luật nơi bạn sống không cho phép, đừng dùng công cụ này.
 
 X-H1 và X100VI chỉ được đọc trên máy tính, để tính dữ liệu giả lập phim, bảng màu 3D, icon và mô tả. Không chép
 chúng vào thẻ, không cập nhật máy nào bằng chúng.
@@ -168,12 +179,13 @@ A Windows tool that builds the **fast (SD boot v2)** card E22b for the **Fujifil
 `ffsys.bin` and `FMPATCH.BIN`, with Python on your computer. It takes about 15–20 seconds.
 
 **The repository holds no:**
-- firmware nor any Fujifilm byte, including data computed from the firmware;
+- Fujifilm firmware file, nor any passage of 16 bytes or more found in the three firmware files, apart from plain text and repeating
+  patterns (every file was scanned);
 - screenshots of the camera's interface;
 - upstream sources or patches over them.
 
 **How the card is built:**
-- You download three official firmware files from Fujifilm.
+- You download three official firmware files from Fujifilm's site, under its terms.
 - `builder\build_card.py` (Python, standard library only) computes everything taken from the firmware from those
   files.
 - It combines that with the patch `builder\xt20-211-e22b.xt20patch`, then checks each file's SHA-256 before writing it.
@@ -209,7 +221,7 @@ The focus and face rows are in AF/MF SETTING, OFF by default:
 - card LUTs in I.Q. > LUT;
 - HDR MERGE in RAW CONVERSION;
 - focal length display;
-- 7 extra film simulations, CLARITY, COLOR CHROME, GRAIN, HALATION, recipes and more.
+- 7 extra film looks (approximations, not Fujifilm's own film simulations), CLARITY, COLOR CHROME, GRAIN, HALATION, recipes and more.
 
 ### Requirements
 
@@ -218,6 +230,8 @@ The focus and face rows are in AF/MF SETTING, OFF by default:
 - **The three Fujifilm files** in the table above (SHA-256 in [`firmware.tsv`](firmware.tsv)). X-H1 and X100VI are only
   read on the computer for film-simulation data, 3D colour tables, icons and descriptions. Never copy them to the card
   or update a camera with them.
+- **Fujifilm's terms:** read them on its download pages. If they, or the law where you live, do not allow this use, do not use
+  this tool.
 
 ### Usage
 
