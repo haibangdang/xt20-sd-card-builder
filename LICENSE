@@ -57,10 +57,11 @@ THE PACKAGE IS EXPERIMENTAL AND COMES "AS IS", WITHOUT WARRANTY OF ANY KIND. AS 
 LIABLE FOR ANY DAMAGE ARISING FROM ITS USE, INCLUDING DAMAGE TO A CAMERA, LOST DATA OR A LOST WARRANTY.
 
 
-PART 3 - THIRD-PARTY CODE
--------------------------
-The Package contains code under the MIT and BSD 3-Clause licenses. THIRD-PARTY-NOTICES.txt has their notices. Those licenses
-apply to that code instead of Part 2.
+PART 3 - THIRD-PARTY CODE AND FONT
+----------------------------------
+The Package contains code under the MIT and BSD 3-Clause licenses, and letter shapes drawn from the DejaVu Sans Bold font under
+the Bitstream Vera and Arev font licenses. THIRD-PARTY-NOTICES.txt has their notices. Those licenses apply to that code and to
+those letter shapes instead of Part 2.
 
 
 Documentation (README.md, CREDITS.md, TERMS.txt, docs/): copyright (c) 2026 haibangdang. You may quote it with a link.
