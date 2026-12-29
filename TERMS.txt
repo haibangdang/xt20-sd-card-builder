@@ -6,6 +6,11 @@
        hỗ trợ hay chấp thuận. "Fujifilm" và "X-T20" là nhãn hiệu của Fujifilm.
    EN: This tool and the card it builds are NOT made, supported or endorsed by
        Fujifilm. "Fujifilm" and "X-T20" are trademarks of Fujifilm.
+   VI: Đây là dự án cá nhân, miễn phí, phi thương mại, làm để tìm hiểu và dùng
+       cho máy của chính mình. Không bán, không nhận tiền, không nhận quảng cáo.
+   EN: This is a free, non-commercial personal project, made for learning and for
+       use on one's own camera. Nothing is sold, and no payments or ads are
+       accepted.
 
 2. Tự chịu rủi ro / At your own risk
    VI: Thẻ chạy mã đã sửa đổi trên máy ảnh. Dùng sai có thể làm máy lỗi, mất dữ
@@ -43,12 +48,14 @@
    VI: ffboot.bin, ffsys.bin và FMPATCH.BIN do công cụ tạo ra có dữ liệu lấy từ
        firmware của Fujifilm và mã của các tác giả upstream. Chỉ dùng cho máy của
        bạn. Đừng gửi, đăng lên mạng hay bán các file này, kể cả trong thẻ SD hoặc
-       file nén. Ai muốn dùng thì gửi link repo để họ tự dựng.
+       file nén, dù miễn phí hay có phí. Các bản bạn tự sửa từ những file này
+       cũng vậy. Ai muốn dùng thì gửi link repo để họ tự dựng.
    EN: The ffboot.bin, ffsys.bin and FMPATCH.BIN this tool builds contain data
        from Fujifilm's firmware and the upstream authors' code. They are for your
        own camera only. Do not send, upload or sell them, including on an SD card
-       or in an archive. Send people the repository's link so they can build
-       their own.
+       or in an archive, free or paid. The same goes for any changed version you
+       make of them. Send people the repository's link so they can build their
+       own.
 
 6. Quy tắc an toàn / Safety rules
    VI: - Chỉ dùng cho X-T20 đang chạy firmware 2.11.

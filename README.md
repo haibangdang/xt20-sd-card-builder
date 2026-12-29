@@ -11,11 +11,19 @@
 > modified software: the camera may be permanently damaged, pictures may be lost and the warranty may be voided. Read
 > [Fujifilm's notice](https://www.fujifilm-x.com/global/news/important-notice-regarding-software-modification-tools/) first.
 
-> **Không chia sẻ `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` sau khi dựng.** Ba file này có dữ liệu từ firmware của Fujifilm. Muốn chia
-> sẻ thì gửi link repo này.
+> **Dự án cá nhân, miễn phí, phi thương mại**, làm để tìm hiểu và dùng cho máy của chính mình. Không bán, không nhận tiền, không nhận
+> quảng cáo.
 >
-> **Do not share `ffboot.bin`, `ffsys.bin` or `FMPATCH.BIN` after building them.** They contain data from Fujifilm's firmware. Share the
-> link to this repository instead.
+> **A free, non-commercial personal project**, made for learning and for use on one's own camera. Nothing is sold, and no payments or ads
+> are accepted.
+
+> **Cảnh báo: không tự phân phối lại các file sau chỉnh sửa.** `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` do công cụ tạo ra, và mọi bản
+> sửa từ chúng, chỉ dùng cho máy của bạn. Đừng gửi, đăng lên mạng hay bán, dù miễn phí hay có phí: chúng có dữ liệu từ firmware của
+> Fujifilm. Muốn chia sẻ thì gửi link repo này.
+>
+> **Warning: do not redistribute the modified files.** `ffboot.bin`, `ffsys.bin` and `FMPATCH.BIN` built by this tool, and any changed
+> version of them, are for your own camera only. Do not send, upload or sell them, free or paid: they contain data from Fujifilm's
+> firmware. Share the link to this repository instead.
 
 ---
 
