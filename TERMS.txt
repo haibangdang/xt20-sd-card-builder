@@ -33,16 +33,24 @@
        your computer to build the card; do not redistribute them. If those terms,
        or the law where you live, do not allow this use, do not use this tool.
 
-4. Giấy phép / License
-   VI: Toàn văn ở file LICENSE. Công cụ (file .bat, scripts, build_card.py) theo
-       giấy phép MIT. Gói mod (builder\*.xt20patch, hai file tính màu) phần lớn
-       là công sức của các tác giả upstream (CREDITS.md): bạn được dùng miễn phí
-       cho cá nhân, không được phân phối lại hay bán.
-   EN: The full text is in the LICENSE file. The tool (the .bat file, scripts,
-       build_card.py) is under the MIT License. The mod package
-       (builder\*.xt20patch and the two colour files) is mostly the upstream
-       authors' work (CREDITS.md): free for personal use, no redistribution, no
-       sale.
+4. CẤM BÁN, giấy phép / NOT FOR SALE, license
+   VI: Thẻ này MIỄN PHÍ. Nghiêm cấm bán công cụ, gói mod, file đã dựng hay thẻ SD
+       có các file đó; cấm thu tiền dựng hộ, cài hộ hoặc cho tải; cấm bán máy ảnh
+       kèm thẻ này. Ai bán thì mất ngay quyền sử dụng. Nếu bạn đã trả tiền để có
+       thẻ này, người bán không được phép làm vậy.
+       Toàn văn ở file LICENSE. Công cụ (file .bat, scripts, build_card.py): dùng,
+       sửa, chia sẻ miễn phí, không thương mại. Gói mod (builder\*.xt20patch, hai
+       file tính màu) phần lớn là công sức của các tác giả upstream (CREDITS.md):
+       chỉ dùng cho cá nhân, không phân phối lại.
+   EN: This card is FREE. You may not sell the tool, the mod package, the built
+       files or an SD card with them; charge for building, installing or
+       downloading them; or sell a camera together with this card. Anyone who
+       sells loses the right to use them at once. If you paid for this card, the
+       seller had no permission to do that.
+       The full text is in the LICENSE file. The tool (the .bat file, scripts,
+       build_card.py): use, change and share it for free, non-commercially. The
+       mod package (builder\*.xt20patch and the two colour files) is mostly the
+       upstream authors' work (CREDITS.md): personal use only, no redistribution.
 
 5. KHÔNG CHIA SẺ FILE ĐÃ DỰNG / DO NOT SHARE THE BUILT FILES
    VI: ffboot.bin, ffsys.bin và FMPATCH.BIN do công cụ tạo ra có dữ liệu lấy từ

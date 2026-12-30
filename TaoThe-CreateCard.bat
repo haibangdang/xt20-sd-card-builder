@@ -23,6 +23,10 @@ echo ====================================================================
 echo  Tạo thẻ SD nhanh cho Fujifilm X-T20, firmware 2.11 - thẻ E22b
 echo  Fast SD card for the Fujifilm X-T20, firmware 2.11 - card E22b
 echo ====================================================================
+echo  MIỄN PHÍ, CẤM BÁN. Nếu bạn đã trả tiền để có công cụ hay thẻ này, người bán không được phép.
+echo  FREE, NOT FOR SALE. If you paid for this tool or card, the seller had no permission.
+echo  https://github.com/haibangdang/xt20-sd-card-builder
+echo ====================================================================
 echo.
 echo  Công cụ sẽ / This tool will:
 echo   1. Hỏi bạn đồng ý điều khoản.        Ask you to accept the terms.
@@ -206,7 +210,7 @@ echo  Bật máy bằng thẻ: giữ nút vòng xoay sau + Delete khi bật. Ch�
 echo  Boot from the card: hold the rear command dial button + Delete while switching on. Firmware 2.11 only.
 echo.
 echo ====================================================================
-echo  CẢNH BÁO: KHÔNG CHIA SẺ 3 FILE NÀY / WARNING: DO NOT SHARE THESE 3 FILES
+echo  CẢNH BÁO: KHÔNG CHIA SẺ, KHÔNG BÁN 3 FILE NÀY / WARNING: DO NOT SHARE OR SELL THESE 3 FILES
 echo ====================================================================
 echo  ffboot.bin, ffsys.bin, FMPATCH.BIN có dữ liệu từ firmware của Fujifilm và mã của các tác giả upstream.
 echo  Chỉ dùng cho máy của bạn. Đừng gửi, đăng lên mạng hay bán, kể cả trong thẻ SD hoặc file nén.

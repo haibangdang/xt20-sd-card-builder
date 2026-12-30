@@ -1,29 +1,42 @@
 X-T20 SD card builder - license
 ===============================
 
-This repository is source-available. It is not open source as a whole: the tool and the mod package have different terms.
+This repository is source-available, not open source: you may look at it and use it for free, but you may not sell it.
 Files are listed by path; "you" is anyone who downloads or uses them.
 
 
-PART 1 - THE TOOL (MIT License)
--------------------------------
+NO SALE (applies to Part 1 and Part 2)
+--------------------------------------
+You may not, without written permission from haibangdang, ask or accept money or anything else of value for:
+  - the files in this repository, changed or not, alone or as part of something else;
+  - the files the tool builds (ffboot.bin, ffsys.bin, FMPATCH.BIN), or an SD card, disk image or archive with them on it;
+  - building or installing them for someone else;
+  - access to them, such as a paid download, group, course or subscription;
+  - a camera with a card like that in or with it.
+
+You may sell your own camera without such a card. You may write or make videos about this project, also if you earn money from
+that, as long as the files, or access to them, are not part of what you offer.
+
+If you break this section, your permission under Part 1 and Part 2 ends at once. It returns only if haibangdang agrees in writing.
+
+This card is free. If you paid for it, the seller had no permission from haibangdang. Get it for free at
+https://github.com/haibangdang/xt20-sd-card-builder
+
+
+PART 1 - THE TOOL (free, non-commercial)
+----------------------------------------
 Files: TaoThe-CreateCard.bat, scripts/, builder/build_card.py, builder/xt20_sources.py, builder/SOURCE.txt, firmware.tsv,
 card/SHA256SUMS
 
 Copyright (c) 2026 haibangdang
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
-files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
-modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following conditions:
+You may use, copy, change and share these files, free of charge and for non-commercial purposes, if you:
+  - keep the copyright line above and include this LICENSE file;
+  - say clearly what you changed;
+  - share them, and your changed versions, under these same terms.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
-Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
-WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+THE TOOL COMES "AS IS", WITHOUT WARRANTY OF ANY KIND. AS FAR AS THE LAW ALLOWS, THE AUTHOR IS NOT LIABLE FOR ANY DAMAGE ARISING
+FROM ITS USE.
 
 
 PART 2 - THE MOD PACKAGE (personal use, no redistribution)
@@ -42,16 +55,16 @@ You may, free of charge and for your own use:
 Photographs and videos you take with it are yours, for any use.
 
 You may not, without written permission:
-  - share, upload, publish, mirror or sell the Package or a changed version of it, in whole or in part;
+  - sell the Package or anything built with it, see NO SALE above;
+  - share, upload, publish or mirror the Package or a changed version of it, in whole or in part, even for free;
   - share the files the tool builds (ffboot.bin, ffsys.bin, FMPATCH.BIN), in any form, including an SD card or a disk image
-    with them on it. Unlike this repository, they contain data from Fujifilm's firmware;
-  - offer cameras or cards with the Package installed for sale, or charge for installing it.
+    with them on it. Unlike this repository, they contain data from Fujifilm's firmware.
 
 To share it, send people the address of this repository.
 
 Viewing and forking this repository on GitHub, as GitHub's Terms of Service allow, is not a breach of this part. These terms
-do not limit rights that the law gives you and that cannot be waived. Your permission ends if you break these terms, and
-returns if you stop and correct it within 30 days of being told.
+do not limit rights that the law gives you and that cannot be waived. Your permission ends if you break these terms. Except
+after a sale, it returns if you stop and correct it within 30 days of being told.
 
 THE PACKAGE IS EXPERIMENTAL AND COMES "AS IS", WITHOUT WARRANTY OF ANY KIND. AS FAR AS THE LAW ALLOWS, THE AUTHORS ARE NOT
 LIABLE FOR ANY DAMAGE ARISING FROM ITS USE, INCLUDING DAMAGE TO A CAMERA, LOST DATA OR A LOST WARRANTY.
@@ -61,7 +74,7 @@ PART 3 - THIRD-PARTY CODE AND FONT
 ----------------------------------
 The Package contains code under the MIT and BSD 3-Clause licenses, and letter shapes drawn from the DejaVu Sans Bold font under
 the Bitstream Vera and Arev font licenses. THIRD-PARTY-NOTICES.txt has their notices. Those licenses apply to that code and to
-those letter shapes instead of Part 2.
+those letter shapes instead of NO SALE and Part 2.
 
 
 Documentation (README.md, CREDITS.md, TERMS.txt, docs/): copyright (c) 2026 haibangdang. You may quote it with a link.

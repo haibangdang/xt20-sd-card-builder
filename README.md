@@ -17,6 +17,14 @@
 > **A free, non-commercial personal project**, made for learning and for use on one's own camera. Nothing is sold, and no payments or ads
 > are accepted.
 
+> **NGHIÊM CẤM BÁN.** Không được bán công cụ, gói mod, file đã dựng hay thẻ SD có các file đó; không thu tiền dựng hộ, cài hộ hoặc cho
+> tải; không bán máy ảnh kèm thẻ này. Nếu bạn đã trả tiền để có thẻ này, người bán không được phép làm vậy: thẻ miễn phí tại repo này.
+> Xem [`LICENSE`](LICENSE).
+>
+> **NOT FOR SALE.** Do not sell the tool, the mod package, the built files or an SD card with them, charge for building, installing or
+> downloading them, or sell a camera together with this card. If you paid for this card, the seller had no permission: it is free in this
+> repository. See [`LICENSE`](LICENSE).
+
 > **Cảnh báo: không tự phân phối lại các file sau chỉnh sửa.** `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` do công cụ tạo ra, và mọi bản
 > sửa từ chúng, chỉ dùng cho máy của bạn. Đừng gửi, đăng lên mạng hay bán, dù miễn phí hay có phí: chúng có dữ liệu từ firmware của
 > Fujifilm. Muốn chia sẻ thì gửi link repo này.
@@ -151,13 +159,13 @@ chúng vào thẻ, không cập nhật máy nào bằng chúng.
 
 ### Giấy phép và chia sẻ
 
-Toàn văn: [`LICENSE`](LICENSE). Repo này cho xem mã, nhưng không phải tất cả đều là mã nguồn mở.
+Toàn văn: [`LICENSE`](LICENSE). Repo này cho xem mã và dùng miễn phí, nhưng không phải mã nguồn mở: **cấm bán mọi phần**.
 
 | Phần | Bạn được làm gì |
 |---|---|
-| **Công cụ:** `TaoThe-CreateCard.bat`, `scripts\`, `build_card.py`, `xt20_sources.py` | Giấy phép MIT: dùng, sửa, phân phối tự do |
-| **Gói mod:** bản vá `.xt20patch`, `xt20_derive.py`, `xt20_tables.py` | Miễn phí cho cá nhân. Không phân phối lại, không bán |
-| **File dựng ra:** `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` | Chỉ dùng cho máy của bạn. **Không chia sẻ** |
+| **Công cụ:** `TaoThe-CreateCard.bat`, `scripts\`, `build_card.py`, `xt20_sources.py` | Dùng, sửa, chia sẻ miễn phí, không thương mại, giữ nguyên điều khoản. **Không bán** |
+| **Gói mod:** bản vá `.xt20patch`, `xt20_derive.py`, `xt20_tables.py` | Miễn phí cho cá nhân. Không phân phối lại. **Không bán** |
+| **File dựng ra:** `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` | Chỉ dùng cho máy của bạn. **Không chia sẻ, không bán** |
 
 - **Vì sao không chia sẻ file dựng ra:** repo không mang byte firmware nào, nhưng ba file này thì có, vì công cụ lấy dữ liệu từ firmware
   bạn tải. Đừng gửi, đăng lên mạng hay bán chúng, kể cả trong thẻ SD hoặc file nén.
@@ -291,13 +299,14 @@ The focus and face rows are in AF/MF SETTING, OFF by default:
 
 ### License and sharing
 
-Full text: [`LICENSE`](LICENSE). The repository is source-available, but not all of it is open source.
+Full text: [`LICENSE`](LICENSE). You may look at the source and use it for free, but it is not open source: **no part of it may be
+sold**.
 
 | Part | What you may do |
 |---|---|
-| **The tool:** `TaoThe-CreateCard.bat`, `scripts\`, `build_card.py`, `xt20_sources.py` | MIT License: use, change and redistribute freely |
-| **The mod package:** the `.xt20patch` file, `xt20_derive.py`, `xt20_tables.py` | Free for personal use. No redistribution, no sale |
-| **The built files:** `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` | For your own camera only. **Do not share them** |
+| **The tool:** `TaoThe-CreateCard.bat`, `scripts\`, `build_card.py`, `xt20_sources.py` | Use, change and share for free, non-commercially, under the same terms. **No sale** |
+| **The mod package:** the `.xt20patch` file, `xt20_derive.py`, `xt20_tables.py` | Free for personal use. No redistribution. **No sale** |
+| **The built files:** `ffboot.bin`, `ffsys.bin`, `FMPATCH.BIN` | For your own camera only. **Do not share or sell them** |
 
 - **Why the built files must not be shared:** the repository carries no firmware byte, but these three files do, because the tool takes
   data from the firmware you downloaded. Do not send, upload or sell them, including on an SD card or in an archive.
